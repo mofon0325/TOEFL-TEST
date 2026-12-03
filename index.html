@@ -48,7 +48,7 @@
 </style>
 </head>
 <body>
-<header><div class="head"><h1>TOEFL Study Vault</h1><p>四分頁 · Week 1＋Week 2 已內建 · 直接輸入 JSON · 單字文法自動整理</p></div></header>
+<header><div class="head"><h1>TOEFL Study Vault <span style="font-size:12px;opacity:.78;font-weight:500">v3.4</span></h1><p>Week 1＋Week 2｜各 50 題＋答案 · JSON 直接輸入 · 四分頁</p></div></header>
 <main class="wrap">
   <div class="tabs"><button id="tabQ" class="active" data-action="switch-tab" data-value="questions" aria-selected="true">📘 題目</button><button id="tabA" data-action="switch-tab" data-value="answers" aria-selected="false">📝 答案</button><button id="tabV" data-action="switch-tab" data-value="vocab" aria-selected="false">📚 全部單字／文法</button><button id="tabW" data-action="switch-tab" data-value="weak" aria-selected="false">🎯 每日弱點總複習</button></div>
   <section class="panel">
@@ -78,16 +78,17 @@
   </section>
   <section id="questionsTab" class="panel">
     <div class="headline"><h2>題目管理與作答</h2><div class="row"><button data-action="add-question" class="primary">＋ 新增題目</button><button data-action="load-builtin">載入 Week 1／Week 2 題庫</button><button data-action="build-template">建立空白50題</button></div></div>
-    <p class="small">已內建 WEEK 1 與 WEEK 2 各 50 題，含正解解析；作答前不會顯示答案，交卷後才可查看。也能在上方直接貼入 JSON 建立新題目與答案。</p>
+    <p class="small">已內建 WEEK 1 與 WEEK 2 各 50 題與解析。<b>題目頁不顯示正解</b>；需要查答案時，直接切換「答案」分頁，不必先交卷。也能在上方直接貼入 JSON 建立新題目與答案。</p>
     <div class="toolbar"><button class="primary" data-action="file-questions">📂 匯入題目 JSON 檔</button><button data-action="copy-import-prompt">複製出題 JSON 指令</button></div>
     <div class="stats" id="questionStats"></div><div class="progress"><div id="progressFill" style="width:0"></div></div>
     <div class="filters"><label for="filterQ" class="hint">顯示：</label><select id="filterQ"><option value="all">全部題目</option><option value="unanswered">未作答</option><option value="flagged">標記不會</option></select><span class="hint" id="questionCountHint"></span></div>
     <div id="questionsList"></div>
-    <div class="toolbar"><button data-action="submit-answers" class="primary">交卷並查看答案</button><span class="hint">內建試卷交卷後可於「答案」分頁查看已備好的正解與詳解；想取得寫作個人批改，再把作答貼給 ChatGPT。</span></div>
+    <div class="toolbar"><button data-action="submit-answers" class="primary">交卷並查看答案</button><span class="hint">現在可隨時切換「答案」分頁核對正解；交卷會記錄作答狀態。寫作仍可貼給 ChatGPT 取得個別批改。</span></div>
   </section>
   <section id="answersTab" class="panel hidden">
-    <div class="headline"><h2>答案與詳解</h2><button data-action="file-answers" class="primary">📂 匯入答案 JSON 檔</button></div>
-    <p class="small">內建 Week 1、Week 2 已備好正解、繁體中文詳解、進階字彙與寫作參考範例；所有有正解且尚未交卷的試卷會暫時隱藏答案。交卷後可比對單選與精確填空；寫作由 ChatGPT 詳批。</p>
+    <div class="headline"><h2>答案與詳解</h2><span class="badge good" style="font-size:12px">直接查看正解</span></div>
+    <div class="toolbar" style="margin-top:8px"><button class="primary" data-action="select-week-answers" data-week="1">看 Week 1 答案</button><button class="primary" data-action="select-week-answers" data-week="2">看 Week 2 答案</button><button data-action="repair-builtin-answers">↻ 修復內建答案</button><button data-action="file-answers">📂 匯入答案 JSON</button></div>
+    <p class="small">這一頁<b>直接顯示答案，不必交卷</b>。已內建 Week 1、Week 2 各 50 題的正解、繁體中文詳解、進階單字、文法與兩題寫作範文。切換到「題目」分頁時仍不會在題目旁透露答案。客觀題的分數須以實際作答計算，寫作請提交 ChatGPT 個別批改。</p>
     <div class="stats" id="answerStats"></div><div id="answersList"></div>
   </section>
   <section id="vocabTab" class="panel hidden">
@@ -119,7 +120,7 @@
     <div class="filters"><label class="hint" for="weakDay">來源日期</label><select id="weakDay"><option value="all">全部練習日</option></select><label class="hint" for="weakKind">類型</label><select id="weakKind"><option value="all">全部類型</option><option value="vocab">單字／片語</option><option value="grammar">文法／句構</option></select><label class="hint" for="weakStatus">狀態</label><select id="weakStatus"><option value="due">待複習</option><option value="all">全部</option><option value="mastered">已熟悉</option></select></div>
     <div id="weakList"></div>
   </section>
-  <div class="footer">TOEFL Study Vault 3.3 · 題目／答案／全字庫／每日弱點四分頁 · JSON 直接匯入 · 本機儲存 · 非 ETS 官方產品</div>
+  <div class="footer">TOEFL Study Vault 3.4 · 題目／答案／全字庫／每日弱點四分頁 · JSON 直接匯入 · 本機儲存 · 非 ETS 官方產品</div>
 </main>
 <div id="modalRoot"></div>
 <script>
@@ -163,6 +164,41 @@ if(!db.seededWeek1){
  db.seededWeek1=true;
 }
 
+// v3.4 repairs missing answer fields in older saved Week 1/2 copies without erasing answers or responses.
+function matchesBuiltinDay(d,b){
+ if(d.id===b.id)return true;
+ const m=String(b.name).match(/WEEK\s*(\d+)/i);
+ const week=m?m[1]:'';
+ return !!(week&&new RegExp('\\bWEEK\\s*'+week+'\\b','i').test(String(d.name||''))&&String(d.date||'')===String(b.date||''));
+}
+function repairBuiltinAnswers(restoreMissing=false){
+ let fields=0,restored=0;
+ for(const seed of BUILTIN_DAYS){
+  for(const d of db.days.filter(day=>matchesBuiltinDay(day,seed))){
+   const byNum=new Map(d.questions.map(q=>[Number(q.number),q]));
+   for(const canonical of seed.questions){
+    let q=byNum.get(Number(canonical.number));
+    if(!q){
+      if(!restoreMissing)continue;
+      q=normalizeQ(canonical,d.questions.length);d.questions.push(q);restored++;continue;
+    }
+    for(const key of ['correct','explanation','vocab','grammar']){
+     if(!clean(q[key])&&clean(canonical[key])){q[key]=canonical[key];fields++}
+    }
+    // Only fill missing source text; never overwrite a user's modifications or answers.
+    for(const key of ['text','passage']){
+     if(!clean(q[key])&&clean(canonical[key])){q[key]=canonical[key];fields++}
+    }
+    if(q.kind==='choice'&&Array.isArray(canonical.options)){
+     if(!Array.isArray(q.options))q.options=['','','',''];
+     for(let i=0;i<4;i++)if(!clean(q.options[i])&&clean(canonical.options[i])){q.options[i]=canonical.options[i];fields++}
+    }
+   }
+  }
+ }
+ return {fields,restored};
+}
+const answerRepairOnLoad=repairBuiltinAnswers(false);
 // V3 migration: keep existing days/questions/answers and add a global vocabulary bank.
 db.words=Array.isArray(db.words)?db.words.map(normalizeWord).filter(w=>w.word):[];
  db.autoWordExclusions=Array.isArray(db.autoWordExclusions)?db.autoWordExclusions:[];
@@ -178,16 +214,16 @@ function ordered(){return [...current().questions].sort((a,b)=>Number(a.number)-
 function isAnswered(q){return !!clean(q.response)}
 function isGradable(q){return ['choice','fill'].includes(q.kind)&&clean(q.correct)&&clean(q.response)}
 function isCorrect(q){if(q.kind==='choice')return clean(q.response).toUpperCase()===clean(q.correct).toUpperCase();return clean(q.response).toLowerCase().replace(/\s+/g,' ')===clean(q.correct).toLowerCase().replace(/\s+/g,' ')}
-function render(){const d=current(),qs=ordered(),locked=!d.submittedAt&&qs.some(q=>clean(q.correct));$('#daySel').innerHTML=db.days.map(x=>`<option value="${esc(x.id)}" ${x.id===d.id?'selected':''}>${esc(x.name)}</option>`).join('');$('#tabQ').classList.toggle('active',tab==='questions');$('#tabA').classList.toggle('active',tab==='answers');$('#tabQ').setAttribute('aria-selected',String(tab==='questions'));$('#tabA').setAttribute('aria-selected',String(tab==='answers'));$('#questionsTab').classList.toggle('hidden',tab!=='questions');$('#answersTab').classList.toggle('hidden',tab!=='answers');
+function render(){const d=current(),qs=ordered();$('#daySel').innerHTML=db.days.map(x=>`<option value="${esc(x.id)}" ${x.id===d.id?'selected':''}>${esc(x.name)}</option>`).join('');$('#tabQ').classList.toggle('active',tab==='questions');$('#tabA').classList.toggle('active',tab==='answers');$('#tabQ').setAttribute('aria-selected',String(tab==='questions'));$('#tabA').setAttribute('aria-selected',String(tab==='answers'));$('#questionsTab').classList.toggle('hidden',tab!=='questions');$('#answersTab').classList.toggle('hidden',tab!=='answers');
  const total=qs.length,answered=qs.filter(isAnswered).length,marked=qs.filter(q=>q.difficult).length,graded=qs.filter(isGradable),right=graded.filter(isCorrect).length;
  $('#questionStats').innerHTML=`<div><b>${total}</b>總題數</div><div><b>${answered}</b>已作答</div><div><b>${marked}</b>單字難／不會</div><div><b>${total?Math.round(answered/total*100):0}%</b>作答進度</div>`;
  $('#progressFill').style.width=(total?answered/total*100:0)+'%';
- $('#answerStats').innerHTML=locked?'<div style="grid-column:1/-1"><b>🔒</b>內建正解尚未解鎖</div>':`<div><b>${graded.length}</b>可評分題數</div><div><b>${right}</b>答對題數</div><div><b>${graded.length?Math.round(right/graded.length*100)+'%':'—'}</b>客觀題正確率</div><div><b>${qs.filter(q=>clean(q.correct)).length}</b>已輸入正解</div>`;
+ $('#answerStats').innerHTML=`<div><b>${qs.filter(q=>clean(q.correct)).length}/${qs.length}</b>已建立答案</div><div><b>${answered}</b>已作答題數</div><div><b>${graded.length}</b>可評分題數</div><div><b>${graded.length?Math.round(right/graded.length*100)+'%':'—'}</b>客觀題正確率</div>`;
  $('#filterQ').value=filter;$('#questionCountHint').textContent=notice;
  let shown=qs.filter(q=>filter==='all'||(filter==='unanswered'&&!isAnswered(q))||(filter==='flagged'&&q.difficult));
  if(!shown.length){$('#questionsList').innerHTML='<p class="empty">目前沒有符合條件的題目。可以先「建立 50 題架構」，或直接匯入題目 JSON 檔。</p>'}
  else{let previousSection='',previousPassage='';$('#questionsList').innerHTML=shown.map(q=>{let s='';if(q.section!==previousSection){s=`<div class="section-head">${esc(q.section)}</div>`;previousSection=q.section;previousPassage=''}if(clean(q.passage)&&q.passage!==previousPassage){s+=`<div class="passage">${esc(q.passage)}</div>`;previousPassage=q.passage}return s+renderQuestion(q)}).join('')}
- $('#answersList').innerHTML=locked?'<div class="note">本回答案已準備好。請先到「題目」頁作答並交卷，才能查看正解與解析；也可以選擇提前開啟。<div class="toolbar"><button class="primary" data-action="reveal-answers">確認並顯示答案</button></div></div>':qs.length?qs.map(renderAnswer).join(''):'<p class="empty">尚無題目，請先在題目分頁建立題目或匯入題目 JSON 檔。</p>';
+ $('#answersList').innerHTML=qs.length?((qs.every(q=>!clean(q.correct))?'<div class="note">目前這個 DAY 沒有輸入答案。請按上方「看 Week 1 答案」或「看 Week 2 答案」；新練習日可使用上方 JSON 直接匯入答案。</div>':'')+qs.map(renderAnswer).join('')):'<p class="empty">這個 DAY 還沒有題目。請使用上方 Week 1／Week 2 按鈕，或至題目分頁建立新練習日。</p>';
 renderVocabUI();
 renderReviewUI();
 }
@@ -211,6 +247,7 @@ function loadBuiltin(){
    added++;
   }
  }
+ repairBuiltinAnswers(false);
  dayId=BUILTIN_DAYS[0].id;
  tab='questions';filter='all';editing=null;
  save();render();
@@ -238,7 +275,7 @@ function copyDay(){return copyText('以下是我自行儲存的 TOEFL iBT 2026 �
 function copySubmission(){return copyText('請逐題批改以下 TOEFL 閱讀與寫作題目及我的作答。對錯題、不會的題目提供繁體中文翻譯、每個選項錯誤原因、句法與推論過程；寫作提供語法／邏輯／連貫性批改與精修版本；另列較難單字表（詞性、中文、常用搭配與例句），並依已確認錯題設計隔日變式複習。最後請務必另外附上 JSON 純文字陣列（不使用 Markdown 程式碼框），每個元素包含 number、answer、explanation、vocabulary，讓我匯入 TOEFL Study Vault 答案分頁。\n\n'+dayText(true))}
 function importPrompt(){return copyText('請產生可匯入 TOEFL Study Vault 的完整原創 50 題練習，依 2026 TOEFL iBT 新版風格：1–12 Complete the Words 字彙補字；13–24 Read in Daily Life 四選一；25–40 Read an Academic Passage 四選一；41–48 Build a Sentence 句子重組；49 Write an Email；50 Academic Discussion。難度 B2 高段–C1，閱讀文章要完整。請輸出 JSON 陣列，每題一個物件，欄位為 number（整數）、section（分類）、kind（填空 fill／單選 choice／句型 sentence／寫作 writing）、passage（完整閱讀文章文字，若多題共用則每題填同篇）、text（完整題目）、options（單選為長度4的 A–D 選項，其他為 []）。不得提前提供答案。')}
 function exportData(){const data=JSON.stringify({format:'toefl-study-vault',version:3,exportedAt:new Date().toISOString(),days:db.days,words:db.words,currentDayId:dayId,autoWordExclusions:db.autoWordExclusions,seededWeek1:!!db.seededWeek1,reviewItems:db.reviewItems,reviewExclusions:db.reviewExclusions},null,2);const u=URL.createObjectURL(new Blob([data],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='TOEFL_Study_Vault_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-async function importData(file){if(!file)return;try{const data=JSON.parse(await file.text());const days=normalizeDays(data);if(!days.length)throw Error('練習日列表為空');if(!confirm('匯入會覆蓋目前這個 App 的全部練習日、作答、答案。確定繼續？（建議先匯出備份）'))return;db={days,words:Array.isArray(data.words)?data.words.map(normalizeWord).filter(w=>w.word):(Array.isArray(data.vocabulary)?data.vocabulary.map(normalizeWord).filter(w=>w.word):db.words),currentDayId:days.some(d=>d.id===data.currentDayId)?data.currentDayId:days[0].id,autoWordExclusions:Array.isArray(data.autoWordExclusions)?data.autoWordExclusions:[],seededWeek1:true,reviewItems:Array.isArray(data.reviewItems)?data.reviewItems.map(normalizeReviewItem):[],reviewExclusions:Array.isArray(data.reviewExclusions)?data.reviewExclusions:[]};dayId=db.currentDayId;editing=null;syncWordsFromAllAnswers();save();render();alert(`已匯入 ${days.length} 個練習日`)}catch(e){alert('無法還原備份：'+e.message)}finally{$('#importFile').value=''}}
+async function importData(file){if(!file)return;try{const data=JSON.parse(await file.text());const days=normalizeDays(data);if(!days.length)throw Error('練習日列表為空');if(!confirm('匯入會覆蓋目前這個 App 的全部練習日、作答、答案。確定繼續？（建議先匯出備份）'))return;db={days,words:Array.isArray(data.words)?data.words.map(normalizeWord).filter(w=>w.word):(Array.isArray(data.vocabulary)?data.vocabulary.map(normalizeWord).filter(w=>w.word):db.words),currentDayId:days.some(d=>d.id===data.currentDayId)?data.currentDayId:days[0].id,autoWordExclusions:Array.isArray(data.autoWordExclusions)?data.autoWordExclusions:[],seededWeek1:true,reviewItems:Array.isArray(data.reviewItems)?data.reviewItems.map(normalizeReviewItem):[],reviewExclusions:Array.isArray(data.reviewExclusions)?data.reviewExclusions:[]};dayId=db.currentDayId;editing=null;repairBuiltinAnswers(false);syncWordsFromAllAnswers();save();render();alert(`已匯入 ${days.length} 個練習日，並檢查 Week 1/2 缺漏的內建答案`)}catch(e){alert('無法還原備份：'+e.message)}finally{$('#importFile').value=''}}
 function saveQuestionEdit(el){const q=qById(el.dataset.id);if(!q)return;const field=el.dataset.edit;if(field){if(field==='number'){const n=Number(el.value);if(!Number.isInteger(n)||n<1){alert('題號必須為正整數');return}if(current().questions.some(x=>x.id!==q.id&&x.number===n)){alert('此題號已存在');return}q.number=n}else{q[field]=el.value}save();if(['number','kind','section'].includes(field))render();return}if(el.dataset.option!==undefined){q.options[Number(el.dataset.option)]=el.value;save()}}
 function updateResponse(el){const q=qById(el.dataset.id);if(!q)return;const k=el.dataset.field;if(k==='difficult')q.difficult=el.checked;else if(['response','correct','explanation','vocab','grammar'].includes(k))q[k]=el.value;save();if(el.type==='radio'||el.type==='checkbox'||(k==='correct'&&el.tagName==='SELECT'))render()}
 // V3: native JSON-file imports and a persistent, cross-day vocabulary bank.
@@ -649,7 +686,20 @@ function pasteJsonImport(){
  }catch(e){db=JSON.parse(before);dayId=beforeDay;render();setPasteFeedback('匯入失敗：'+e.message,'bad')}
 }
 
-function onAction(e){const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action,id=el.dataset.id;if(a==='paste-json-import')return pasteJsonImport();if(a==='paste-json-example')return pasteExample();if(a==='paste-json-clear'){$('#jsonPaste').value='';setPasteFeedback('已清空輸入框，不影響已儲存的練習紀錄。');return}if(a==='switch-tab'){tab=el.dataset.value;editing=null;render();return}if(a==='weak-add')return editReviewItem();if(a==='weak-edit')return editReviewItem(id);if(a==='weak-delete')return deleteReviewItem(id);if(a==='weak-toggle')return toggleReviewMastery(id);if(a==='weak-sync'){const n=syncReviewFromSources();save();renderReviewUI();alert('已重新整理錯題：新加入 '+n+' 筆，原有練習紀錄保留。');return}if(a==='weak-next')return nextWeakQuiz();if(a==='weak-show')return revealWeakQuiz();if(a==='weak-grade')return gradeWeakQuiz(el.dataset.grade==='know');if(a==='file-questions')return $('#questionsFile').click();if(a==='file-answers')return $('#answersFile').click();if(a==='file-words')return $('#wordsFile').click();if(a==='export-words')return exportWords();if(a==='add-word')return editWord();if(a==='edit-word')return editWord(id);if(a==='delete-word')return deleteWord(id);if(a==='toggle-word')return toggleWord(id);if(a==='extract-words'||a==='sync-words')return extractWordsAction();if(a==='start-quiz')return startVocabQuiz();if(a==='quiz-pick')return chooseVocabAnswer(Number(el.dataset.pick));if(a==='add-day')return addDay();if(a==='rename-day')return renameDay();if(a==='duplicate-day')return duplicateDay();if(a==='delete-day')return deleteDay();if(a==='add-question')return addQuestion();if(a==='build-template')return buildTemplate();if(a==='load-builtin')return loadBuiltin();if(a==='reveal-answers'){if(!confirm('這會顯示本回所有正解與寫作參考範例。確定提前查看嗎？'))return;current().submittedAt=new Date().toISOString();importWordsFromDay(current());save();render();return}if(a==='bulk-questions')return bulkQuestions();if(a==='bulk-json-questions')return jsonQuestions();if(a==='bulk-answers')return bulkAnswers();if(a==='copy-import-prompt')return importPrompt();if(a==='copy-day')return copyDay();if(a==='copy-answers'||a==='submit-answers'){if(a==='submit-answers'){if(!current().questions.some(q=>q.response||q.difficult)){if(!confirm('本回還沒有任何作答或標記，仍要交卷並解鎖答案嗎？'))return;}current().submittedAt=new Date().toISOString();importWordsFromDay(current());save();render()}if(a==='submit-answers')return;return copySubmission()}if(a==='export')return exportData();if(a==='import')return $('#importFile').click();if(a==='close-modal')return closeModal();if(a==='close-editor'){editing=null;render();return}if(a==='edit-q'){editing=editing===id?null:id;render();return}if(a==='delete-q'){if(!confirm('確定刪除此題？相關作答和解析也會刪除。'))return;current().questions=current().questions.filter(q=>q.id!==id);editing=null;save();render();return}}
+function onAction(e){const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action,id=el.dataset.id;if(a==='select-week-answers'){
+  const seed=BUILTIN_DAYS[Number(el.dataset.week)-1];if(!seed)return;
+  let d=db.days.find(x=>x.id===seed.id)||db.days.find(x=>matchesBuiltinDay(x,seed));
+  if(!d){d=normalizeDays({days:[seed]})[0];db.days.unshift(d)}
+  dayId=d.id;repairBuiltinAnswers(false);editing=null;tab='answers';save();render();
+  document.getElementById('answersTab').scrollIntoView({block:'start',behavior:'smooth'});return;
+ }
+ if(a==='repair-builtin-answers'){
+  if(!confirm('將補上 Week 1／Week 2 中缺少的內建題目與答案；已輸入的作答及已有解析不會被覆蓋。確定？'))return;
+  for(const seed of BUILTIN_DAYS)if(!db.days.some(d=>matchesBuiltinDay(d,seed)))db.days.push(normalizeDays({days:[seed]})[0]);
+  const r=repairBuiltinAnswers(true);syncWordsFromAllAnswers();save();render();
+  alert('修復完成：補回 '+r.restored+' 題、'+r.fields+' 個空白欄位。請選擇 Week 1 或 Week 2 查看答案。');return;
+ }
+ if(a==='paste-json-import')return pasteJsonImport();if(a==='paste-json-example')return pasteExample();if(a==='paste-json-clear'){$('#jsonPaste').value='';setPasteFeedback('已清空輸入框，不影響已儲存的練習紀錄。');return}if(a==='switch-tab'){tab=el.dataset.value;editing=null;render();return}if(a==='weak-add')return editReviewItem();if(a==='weak-edit')return editReviewItem(id);if(a==='weak-delete')return deleteReviewItem(id);if(a==='weak-toggle')return toggleReviewMastery(id);if(a==='weak-sync'){const n=syncReviewFromSources();save();renderReviewUI();alert('已重新整理錯題：新加入 '+n+' 筆，原有練習紀錄保留。');return}if(a==='weak-next')return nextWeakQuiz();if(a==='weak-show')return revealWeakQuiz();if(a==='weak-grade')return gradeWeakQuiz(el.dataset.grade==='know');if(a==='file-questions')return $('#questionsFile').click();if(a==='file-answers')return $('#answersFile').click();if(a==='file-words')return $('#wordsFile').click();if(a==='export-words')return exportWords();if(a==='add-word')return editWord();if(a==='edit-word')return editWord(id);if(a==='delete-word')return deleteWord(id);if(a==='toggle-word')return toggleWord(id);if(a==='extract-words'||a==='sync-words')return extractWordsAction();if(a==='start-quiz')return startVocabQuiz();if(a==='quiz-pick')return chooseVocabAnswer(Number(el.dataset.pick));if(a==='add-day')return addDay();if(a==='rename-day')return renameDay();if(a==='duplicate-day')return duplicateDay();if(a==='delete-day')return deleteDay();if(a==='add-question')return addQuestion();if(a==='build-template')return buildTemplate();if(a==='load-builtin')return loadBuiltin();if(a==='reveal-answers'){tab='answers';render();return}if(a==='bulk-questions')return bulkQuestions();if(a==='bulk-json-questions')return jsonQuestions();if(a==='bulk-answers')return bulkAnswers();if(a==='copy-import-prompt')return importPrompt();if(a==='copy-day')return copyDay();if(a==='copy-answers'||a==='submit-answers'){if(a==='submit-answers'){if(!current().questions.some(q=>q.response||q.difficult)){if(!confirm('本回還沒有任何作答或標記，仍要交卷並解鎖答案嗎？'))return;}current().submittedAt=new Date().toISOString();importWordsFromDay(current());save();render()}if(a==='submit-answers')return;return copySubmission()}if(a==='export')return exportData();if(a==='import')return $('#importFile').click();if(a==='close-modal')return closeModal();if(a==='close-editor'){editing=null;render();return}if(a==='edit-q'){editing=editing===id?null:id;render();return}if(a==='delete-q'){if(!confirm('確定刪除此題？相關作答和解析也會刪除。'))return;current().questions=current().questions.filter(q=>q.id!==id);editing=null;save();render();return}}
 document.addEventListener('click',onAction);
 $('#daySel').addEventListener('change',e=>{dayId=e.target.value;editing=null;filter='all';notice='';save();render()});
 $('#filterQ').addEventListener('change',e=>{filter=e.target.value;render()});
